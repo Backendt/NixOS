@@ -2,7 +2,6 @@
 set -euo pipefail
 
 # Replaced by Nix module with the actual path
-FIREJAIL_PROFILE="@PROFILE@"
 CLAUDE_BINARY="@CLAUDE@"
 
 HOME="$(realpath "$HOME")"
@@ -15,9 +14,14 @@ if [[ "$PROJECT" == "/" || "$PROJECT" == "$HOME" ]]; then
     exit 1
 fi
 
-FIREJAIL="$(command -v firejail)"
-if [[ -x /run/wrappers/bin/firejail ]]; then
-    FIREJAIL=/run/wrappers/bin/firejail
+MOUNT="$PROJECT"
+repo="$(git -C "$PROJECT" rev-parse --show-toplevel 2>/dev/null)" || repo=""
+if [[ -n "$repo" && "$repo" != "$PROJECT" && "$repo" != "$HOME" ]]; then
+    answer=""
+    if [[ -t 0 ]]; then
+        read -rp "Mount the whole git repository $repo? [Y/n] " answer || answer=""
+    fi
+    [[ "$answer" =~ ^[Nn] ]] || MOUNT="$repo"
 fi
 
 resolved_path=""
@@ -28,8 +32,36 @@ for entry in "${path_entries[@]}"; do
 done
 export PATH="$resolved_path"
 
-exec "$FIREJAIL" \
-    --profile="$FIREJAIL_PROFILE" \
-    --whitelist="$PROJECT" \
-    -- \
-    "$CLAUDE_BINARY" "$@"
+CLAUDE_DIRS=("$HOME/.claude" "$HOME/.cache/claude" "$HOME/.cache/claude-cli-nodejs" "$HOME/.local/state/claude")
+mkdir -p "${CLAUDE_DIRS[@]}"
+claude_binds=()
+for dir in "${CLAUDE_DIRS[@]}"; do
+    claude_binds+=(--bind "$dir" "$dir")
+done
+
+etc_binds=()
+for file in passwd group hosts resolv.conf nsswitch.conf localtime ssl nix; do
+    etc_binds+=(--ro-bind-try "/etc/$file" "/etc/$file")
+done
+
+exec bwrap \
+    --unshare-all --unshare-user --share-net \
+    --disable-userns \
+    --die-with-parent \
+    --hostname claude-sandbox \
+    --ro-bind /nix /nix \
+    --ro-bind /bin /bin \
+    --ro-bind /usr/bin/env /usr/bin/env \
+    --ro-bind /etc/static /etc/static \
+    "${etc_binds[@]}" \
+    --symlink "$(readlink -e /run/current-system)" /run/current-system \
+    --proc /proc \
+    --dev /dev \
+    --tmpfs /tmp \
+    --perms 0700 --tmpfs "/run/user/$(id -u)" \
+    --tmpfs "$HOME" \
+    "${claude_binds[@]}" \
+    --bind-try "$HOME/.claude.json" "$HOME/.claude.json" \
+    --bind "$MOUNT" "$MOUNT" \
+    --chdir "$PROJECT" \
+    -- "$CLAUDE_BINARY" "$@"

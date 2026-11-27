@@ -3,15 +3,15 @@
 let
     ponytail_version = "v5.3.2";
     ponytail_hash = "sha256-IJlhfkdXI6pMZZCZO7XBRg88LBiNfzc5Gnm4ofGybL8=";
-    profile = ./claude-code.profile;
     sandboxed_wrapper = ./claude-sandboxed-wrapper.sh;
     claude_bin = "${pkgs.unstable.claude-code}/bin/claude";
     wrapper_bin = pkgs.writeShellApplication {
         name = "claude";
+        runtimeInputs = [ pkgs.bubblewrap pkgs.git ];
         text = (
             builtins.replaceStrings
-                [ "@PROFILE@" "@CLAUDE@" ]
-                [ "${profile}" "${claude_bin}" ]
+                [ "@CLAUDE@" ]
+                [ "${claude_bin}" ]
             (builtins.readFile sandboxed_wrapper)
         );
     };

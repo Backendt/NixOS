@@ -8,7 +8,6 @@ let
     claude_bin = "${pkgs.unstable.claude-code}/bin/claude";
     wrapper_bin = pkgs.writeShellApplication {
         name = "claude";
-        runtimeInputs = [ claude_bin ];
         text = (
             builtins.replaceStrings
                 [ "@PROFILE@" "@CLAUDE@" ]

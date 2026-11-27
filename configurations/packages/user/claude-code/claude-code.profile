@@ -64,6 +64,9 @@ whitelist ${HOME}/.local/bin/claude
 whitelist ${HOME}/.local/share/claude
 whitelist ${HOME}/.local/state/claude
 
+# Never-existing path: makes ${RUNUSER} an empty tmpfs, hiding host sockets (Hyprland IPC, ssh-agent...)
+whitelist ${RUNUSER}/claude-sandbox
+
 # ============================================================================
 # D-BUS
 # ============================================================================

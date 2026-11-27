@@ -20,8 +20,13 @@ if [[ -x /run/wrappers/bin/firejail ]]; then
     FIREJAIL=/run/wrappers/bin/firejail
 fi
 
-HM_PROFILE="$(readlink -e "/etc/profiles/per-user/$USER")"
-export PATH="$HM_PROFILE/bin:$PATH"
+resolved_path=""
+IFS=: read -ra path_entries <<< "$PATH"
+for entry in "${path_entries[@]}"; do
+    entry="$(readlink -e "$entry")" || continue
+    resolved_path+="${resolved_path:+:}$entry"
+done
+export PATH="$resolved_path"
 
 exec "$FIREJAIL" \
     --profile="$FIREJAIL_PROFILE" \

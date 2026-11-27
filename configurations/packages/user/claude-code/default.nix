@@ -7,11 +7,11 @@ let
     claude_bin = "${pkgs.unstable.claude-code}/bin/claude";
     wrapper_bin = pkgs.writeShellApplication {
         name = "claude";
-        runtimeInputs = [ pkgs.bubblewrap pkgs.git ];
+        runtimeInputs = [ pkgs.bubblewrap pkgs.git pkgs.util-linux pkgs.passt pkgs.podman-compose ];
         text = (
             builtins.replaceStrings
-                [ "@CLAUDE@" ]
-                [ "${claude_bin}" ]
+                [ "@CLAUDE@" "@CONTAINERS_CONF@" ]
+                [ "${claude_bin}" "${./containers}" ]
             (builtins.readFile sandboxed_wrapper)
         );
     };

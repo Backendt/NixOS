@@ -3,6 +3,7 @@ set -euo pipefail
 
 # Replaced by Nix module with the actual path
 CLAUDE_BINARY="@CLAUDE@"
+CONTAINERS_CONF="@CONTAINERS_CONF@"
 
 HOME="$(realpath "$HOME")"
 export HOME
@@ -22,6 +23,21 @@ if [[ -n "$repo" && "$repo" != "$PROJECT" && "$repo" != "$HOME" ]]; then
         read -rp "Mount the whole git repository $repo? [Y/n] " answer || answer=""
     fi
     [[ "$answer" =~ ^[Nn] ]] || MOUNT="$repo"
+fi
+
+userns_cmd=()
+namespaces=(--unshare-user --disable-userns)
+container_binds=()
+if [[ -t 0 ]] && find "$MOUNT" -maxdepth 3 \( -name Dockerfile -o -name Containerfile -o -name 'compose.y*ml' -o -name 'docker-compose.y*ml' \) -print -quit | grep -q .; then
+    read -rp "Container files found. Give Claude access to podman? [y/N] " answer || answer=""
+    if [[ "$answer" =~ ^[Yy] ]]; then
+        # Claude runs as root of a private user namespace (still $USER on disk) so podman gets the full subuid range
+        userns_cmd=(unshare --user --map-root-user --map-auto pasta --config-net --netns-only --quiet --tcp-ports none --udp-ports none --)
+        namespaces=(--cap-add ALL)
+        STORE="$HOME/.local/share/claude-containers"
+        mkdir -p "$STORE/storage/tmp"
+        container_binds=(--ro-bind /sys /sys --ro-bind "$CONTAINERS_CONF" /etc/containers --bind "$STORE" /var/lib/containers)
+    fi
 fi
 
 resolved_path=""
@@ -44,9 +60,9 @@ for file in passwd group hosts resolv.conf nsswitch.conf localtime ssl nix; do
     etc_binds+=(--ro-bind-try "/etc/$file" "/etc/$file")
 done
 
-exec bwrap \
-    --unshare-all --unshare-user --share-net \
-    --disable-userns \
+exec "${userns_cmd[@]}" bwrap \
+    --unshare-ipc --unshare-pid --unshare-uts --unshare-cgroup-try \
+    "${namespaces[@]}" \
     --die-with-parent \
     --hostname claude-sandbox \
     --ro-bind /nix /nix \
@@ -62,6 +78,7 @@ exec bwrap \
     --tmpfs "$HOME" \
     "${claude_binds[@]}" \
     --bind-try "$HOME/.claude.json" "$HOME/.claude.json" \
+    "${container_binds[@]}" \
     --bind "$MOUNT" "$MOUNT" \
     --chdir "$PROJECT" \
     -- "$CLAUDE_BINARY" "$@"

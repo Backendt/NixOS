@@ -23,6 +23,7 @@
             ./walker.nix
             ./direnv.nix
             ./claude-code/default.nix
+            ./podman.nix
             settings.theme
             {
                 home.stateVersion = "26.05";

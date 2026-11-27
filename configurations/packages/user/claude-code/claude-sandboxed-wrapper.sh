@@ -28,6 +28,7 @@ fi
 userns_cmd=()
 namespaces=(--unshare-user --disable-userns)
 container_binds=()
+claude_cmd=("$CLAUDE_BINARY")
 if [[ -t 0 ]] && find "$MOUNT" -maxdepth 3 \( -name Dockerfile -o -name Containerfile -o -name 'compose.y*ml' -o -name 'docker-compose.y*ml' \) -print -quit | grep -q .; then
     read -rp "Container files found. Give Claude access to podman? [y/N] " answer || answer=""
     if [[ "$answer" =~ ^[Yy] ]]; then
@@ -35,8 +36,21 @@ if [[ -t 0 ]] && find "$MOUNT" -maxdepth 3 \( -name Dockerfile -o -name Containe
         userns_cmd=(unshare --user --map-root-user --map-auto pasta --config-net --netns-only --quiet --tcp-ports none --udp-ports none --)
         namespaces=(--cap-add ALL)
         STORE="$HOME/.local/share/claude-containers"
-        mkdir -p "$STORE/storage/tmp"
-        container_binds=(--ro-bind /sys /sys --ro-bind "$CONTAINERS_CONF" /etc/containers --bind "$STORE" /var/lib/containers)
+        mkdir -p "$STORE/tmp"
+        container_binds=(
+            --ro-bind /sys /sys
+            --ro-bind "$CONTAINERS_CONF" /etc/containers
+            --bind "$STORE" /var/lib/containers
+            --bind "$STORE/tmp" /var/tmp
+            --setenv DOCKER_HOST unix:///run/podman/podman.sock
+            --setenv DOCKER_BUILDKIT 0
+        )
+        # Without systemd, podman never schedules healthchecks itself (compose --wait would hang)
+        # shellcheck disable=SC2016
+        claude_cmd=(sh -c '
+            podman system service --time=0 >/dev/null 2>&1 &
+            while sleep 2; do podman ps -q | xargs -r -n1 podman healthcheck run >/dev/null 2>&1; done &
+            exec "$@"' sh "$CLAUDE_BINARY")
     fi
 fi
 
@@ -81,4 +95,4 @@ exec "${userns_cmd[@]}" bwrap \
     "${container_binds[@]}" \
     --bind "$MOUNT" "$MOUNT" \
     --chdir "$PROJECT" \
-    -- "$CLAUDE_BINARY" "$@"
+    -- "${claude_cmd[@]}" "$@"

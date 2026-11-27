@@ -7,7 +7,7 @@ let
     claude_bin = "${pkgs.unstable.claude-code}/bin/claude";
     wrapper_bin = pkgs.writeShellApplication {
         name = "claude";
-        runtimeInputs = [ pkgs.bubblewrap pkgs.git pkgs.util-linux pkgs.passt pkgs.podman-compose ];
+        runtimeInputs = [ pkgs.bubblewrap pkgs.git pkgs.util-linux pkgs.passt pkgs.docker-compose ];
         text = (
             builtins.replaceStrings
                 [ "@CLAUDE@" "@CONTAINERS_CONF@" ]

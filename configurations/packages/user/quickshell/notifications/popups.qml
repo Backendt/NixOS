@@ -16,7 +16,13 @@ PanelWindow {
         right: 8
     }
 
+    // Remap per batch: the compositor drops an always-mapped surface when outputs change (lid close, undock)
+    readonly property bool hasPopups: service.popups.length > 0
+    onHasPopupsChanged: if (!hasPopups) hideDelay.restart()
+    Timer { id: hideDelay; interval: 300 } // Let the last remove transition finish
+
     screen: root.barScreens[0]
+    visible: hasPopups || hideDelay.running
     implicitWidth: 360
     implicitHeight: screen.height * 0.8
     exclusiveZone: 0

@@ -1,12 +1,11 @@
-{ inputs, pkgs, lib, ... }:
+{ inputs, pkgs, ... }:
 
 {
-    imports = [ inputs.stylix.homeModules.stylix ];
+    imports = [ inputs.stylix.nixosModules.stylix ];
 
     stylix = {
         enable = true;
         autoEnable = true;
-        polarity = "dark";
 
         fonts = {
             monospace = {
@@ -19,12 +18,5 @@
                 name = "TeX Gyre Heros";
             };
         };
-    };
-
-    home.pointerCursor = lib.mkForce {
-        gtk.enable = true;
-        package = pkgs.phinger-cursors;
-        name = "phinger-cursors-light";
-        size = 32;
     };
 }

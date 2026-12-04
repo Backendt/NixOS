@@ -1,26 +1,8 @@
-{ pkgs, ... }:
+{ pkgs, settings, ... }:
 
 {
-    environment.systemPackages = with pkgs; [
-        wget
-        samba
-        libnotify
-        killall
-        pfetch-rs
-        ntfs3g
-        lsof
-        usbutils
-    ];
-
-    fonts.packages = with pkgs; [
-        material-icons
-        font-awesome
-    ];
-
-    services.fwupd.enable = true;
-
-    programs.wireshark.enable = true;
     imports = [
+        settings.theme.module
         ./doas.nix
         ./git.nix
         ./docker.nix
@@ -32,5 +14,29 @@
         ./wireguard.nix
         ./virtualization.nix
         ./firejail.nix
+        ./fingerprint.nix
+        ./nfc.nix
+        ./gaming.nix
     ];
+
+    environment.systemPackages = with pkgs; [
+        wget
+        samba
+        libnotify
+        killall
+        pfetch-rs
+        ntfs3g
+        lsof
+        usbutils
+        rustdesk
+    ];
+
+    fonts.packages = with pkgs; [
+        material-icons
+        font-awesome
+    ];
+
+    services.fwupd.enable = true;
+
+    programs.wireshark.enable = true;
 }

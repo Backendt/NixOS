@@ -1,4 +1,4 @@
-{ config, inputs, pkgs, settings, ... }:
+{ config, lib, inputs, pkgs, settings, ... }:
 
 {
     imports = [ inputs.home-manager.nixosModules.home-manager ];
@@ -10,6 +10,7 @@
         overwriteBackup = true;
 	    extraSpecialArgs = { inherit inputs; inherit settings; hostname = config.networking.hostName; };
         sharedModules = [
+            settings.theme.overrides
             ./git.nix
             ./bash.nix
 	        ./nixvim.nix
@@ -24,30 +25,37 @@
             ./direnv.nix
             ./claude-code/default.nix
             ./podman.nix
-            settings.theme
             {
-                home.stateVersion = "26.05";
-                home.packages = with pkgs; [
-                    gimp
-                    onlyoffice-desktopeditors
-                    vlc
-                    feh
-                    unstable.vesktop
-                    spotify
-                    ungoogled-chromium
-                    playerctl
-                    brightnessctl
-                    zip
-                    unzip
-                    dust
-                    tree
-                    jq
-                    wirelesstools
-                    imv
-                    obsidian
-                    htop
-                    nerd-fonts.jetbrains-mono
-                ];
+                home = {
+                    stateVersion = "26.05";
+                    packages = with pkgs; [
+                        gimp
+                        onlyoffice-desktopeditors
+                        vlc
+                        feh
+                        unstable.vesktop
+                        spotify
+                        ungoogled-chromium
+                        playerctl
+                        brightnessctl
+                        zip
+                        unzip
+                        dust
+                        tree
+                        jq
+                        wirelesstools
+                        imv
+                        obsidian
+                        htop
+                        nerd-fonts.jetbrains-mono
+                    ];
+                    pointerCursor = lib.mkForce {
+                        gtk.enable = true;
+                        package = pkgs.phinger-cursors;
+                        name = "phinger-cursors-light";
+                        size = 32;
+                    };
+                };
             }
         ];
     };

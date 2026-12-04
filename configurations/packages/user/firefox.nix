@@ -215,4 +215,6 @@ in {
     in {
         ".mozilla/firefox/${profileName}/extension-preferences.json".text = (builtins.toJSON newPrefs);
     };
+
+    stylix.targets.firefox.profileNames = [ profileName ];
 }

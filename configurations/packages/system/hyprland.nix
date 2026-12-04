@@ -1,7 +1,11 @@
 { pkgs, ...}:
 
 {
-    programs.hyprland.enable = true;
+    programs.hyprland = {
+        enable = true;
+        withUWSM = true;
+        xwayland.enable = true;
+    };
 
     environment.systemPackages = [ pkgs.egl-wayland ];
     
@@ -10,7 +14,7 @@
         enable = true;
         settings = {
             default_session = {
-                command = "${pkgs.tuigreet}/bin/tuigreet --time --remember --cmd start-hyprland";
+                command = "${pkgs.tuigreet}/bin/tuigreet --time --remember --cmd 'uwsm start select'";
                 user = "greeter";
             };
         };

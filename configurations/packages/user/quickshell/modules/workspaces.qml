@@ -12,10 +12,11 @@ Repeater {
         height: 24
         radius: 6
 
-        readonly property int workspaceId: index + 1
-        readonly property var workspace: Hyprland.workspaces.values.find(w => w.id === workspaceId) 
-        readonly property bool isFocused: Hyprland.focusedWorkspace?.id === workspaceId
-        readonly property bool isOccupied: workspace !== undefined
+        property int workspaceIndex: index + 1
+        property int workspaceId: (Math.floor(Hyprland.focusedWorkspace?.id / workspaceAmount) * 10) + workspaceIndex
+        property var workspace: Hyprland.workspaces.values.find(w => w.id === workspaceId) 
+        property bool isFocused: Hyprland.focusedWorkspace?.id === workspace?.id
+        property bool isOccupied: workspace !== undefined
 
         color: {
             if(isFocused) return theme.base0D;
@@ -27,18 +28,18 @@ Repeater {
         scale: isFocused ? 1.2 : 1.0
         Text {
             anchors.centerIn: parent
-            text: workspaceId
+            text: workspaceIndex
             color: isFocused ? theme.base00 : isOccupied ? theme.base05 : theme.base04
             font.bold: isOccupied
             font.family: root.fontFamily
             font.pointSize: root.fontSize
         }
-        
+
         MouseArea {
             id: workspaceMouseArea
             anchors.fill: parent
             cursorShape: Qt.PointingHandCursor
-            onClicked: Hyprland.dispatch("workspace " + workspaceId)
+            onClicked: Hyprland.dispatch(`hl.dsp.focus({ workspace = ${workspaceId} })`);
 
             hoverEnabled: true
         }

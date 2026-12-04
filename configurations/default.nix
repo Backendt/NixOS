@@ -1,4 +1,4 @@
-{ pkgs, settings, ... }:
+{ settings, ... }:
 
 {
     networking.hostName = "mbec-nixos";
@@ -53,19 +53,9 @@
             ./packages/system # Default system packages
             settings.desktop
             ./hardware-configuration.nix
-            ./packages/system/fingerprint.nix
-            ./packages/system/nfc.nix
-            ./packages/system/gaming.nix
         ];
 
-    environment.systemPackages = [
-        pkgs.unstable.ferdium
-        pkgs.anydesk
-        pkgs.rustdesk
-    ];
-
-    # TLP Power management
-    services.tlp.enable = true;
+    # Power management
     services.upower.enable = true;
 
     # Define a user account. Don't forget to set a password with ‘passwd’.

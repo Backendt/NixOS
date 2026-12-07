@@ -1,16 +1,17 @@
 local mainMod = "SUPER"
 
 local workspaces = {
+-- BE layout key, Keypad key, Bound monitor
     {"ampersand", "KP_End"},
     {"eacute", "KP_Down"},
     {"quotedbl", "KP_Next"},
     {"apostrophe", "KP_Left"},
     {"parenleft", "KP_Begin"},
     {"section", "KP_Right"},
-    {"egrave", "KP_Home"},
-    {"exclam", "KP_Up"},
-    {"ccedilla", "KP_Prior"},
-    {"agrave", "KP_Insert"}
+    {"egrave", "KP_Home", "eDP-1"},
+    {"exclam", "KP_Up", "eDP-1"},
+    {"ccedilla", "KP_Prior", "eDP-1"},
+    {"agrave", "KP_Insert", "eDP-1"}
 }
 
 local superWorkspaceAmount = 10
@@ -43,16 +44,14 @@ local function bind_workspace(key, index)
 end
 
 for group = 1, superWorkspaceAmount do
-    local selected_group = group
-
-    hl.bind(mainMod .. " + F" .. selected_group, function()
-        CURRENT_SUPER_WORKSPACE = selected_group
+    hl.bind(mainMod .. " + F" .. group, function()
+        CURRENT_SUPER_WORKSPACE = group
         hl.dispatch(hl.dsp.focus({
             workspace = get_workspace(get_current_workspace_index())
         }))
     end)
-    hl.bind(mainMod .. " + SHIFT + F" .. selected_group, function()
-        CURRENT_SUPER_WORKSPACE = selected_group
+    hl.bind(mainMod .. " + SHIFT + F" .. group, function()
+        CURRENT_SUPER_WORKSPACE = group
         hl.dispatch(hl.dsp.window.move({
             workspace = get_workspace(get_current_workspace_index())
         }))
@@ -60,7 +59,7 @@ for group = 1, superWorkspaceAmount do
 end
 
 for index, keybinds in ipairs(workspaces) do
-    local belgian_key, keypad_key = table.unpack(keybinds)
+    local belgian_key, keypad_key, bound_monitor = table.unpack(keybinds)
     local key = index % 10
 
     -- Standard keyboard
@@ -71,10 +70,15 @@ for index, keybinds in ipairs(workspaces) do
 
     -- Numeric keypad
     bind_workspace(keypad_key, index)
+
+    -- Monitor rule
+    if bound_monitor then
+        hl.workspace_rule({
+            workspace = get_workspace(index),
+            monitor = bound_monitor
+        })
+    end
 end
-
-
-
 
 local suppressMaximizeRule = hl.window_rule({
     -- Ignore maximize requests from all apps. You'll probably like this.

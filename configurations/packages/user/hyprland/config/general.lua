@@ -1,12 +1,3 @@
--- TODO still required ?
---hl.on("hyprland.start", function ()
---   hl.exec_cmd("systemctl --user restart hyprpaper")
---end)
-
-hl.env("XCURSOR_SIZE", "24")
-hl.env("HYPRCURSOR_SIZE", "24")
-hl.env("NIXOS_OZONE_WL", "1")
-
 hl.config({
     dwindle = {
         preserve_split = true,

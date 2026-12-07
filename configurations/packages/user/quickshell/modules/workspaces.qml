@@ -13,7 +13,7 @@ Repeater {
         radius: 6
 
         property int workspaceIndex: index + 1
-        property int workspaceId: (Math.floor(Hyprland.focusedWorkspace?.id / workspaceAmount) * 10) + workspaceIndex
+        property int workspaceId: (Math.floor((Hyprland.focusedWorkspace?.id - 1) / workspaceAmount) * 10) + workspaceIndex
         property var workspace: Hyprland.workspaces.values.find(w => w.id === workspaceId) 
         property bool isFocused: Hyprland.focusedWorkspace?.id === workspace?.id
         property bool isOccupied: workspace !== undefined

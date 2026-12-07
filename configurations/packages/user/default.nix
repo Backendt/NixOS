@@ -55,6 +55,10 @@
                         name = "phinger-cursors-light";
                         size = 32;
                     };
+                    sessionVariables = {
+                        QT_QPA_PLATFORM = "wayland;xcb";
+                        NIXOS_OZONE_WL = "1";
+                    };
                 };
             }
         ];

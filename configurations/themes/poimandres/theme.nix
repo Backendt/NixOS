@@ -9,7 +9,7 @@
         base16Scheme = ./style.yaml;
 
         opacity = {
-            terminal = 0.7;
+            terminal = 0.5;
             desktop = 0.4;
         };
     };

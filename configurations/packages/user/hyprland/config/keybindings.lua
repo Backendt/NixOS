@@ -1,6 +1,6 @@
 local mainMod = "SUPER"
 
-local terminal = "kitty"
+local terminal = "alacritty"
 local menu = "walker"
 local browser = "firefox"
 local screenshot = "grim -g \"$(slurp)\" - | wl-copy"

@@ -16,7 +16,7 @@
 	        ./nixvim.nix
             ./firefox.nix
             ./programming.nix
-            ./kitty.nix
+            ./alacritty.nix
             ./pentest.nix
             ./gpg.nix
             ./ssh.nix

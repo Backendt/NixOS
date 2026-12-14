@@ -15,6 +15,7 @@ hl.bind(mainMod .. " + B", hl.dsp.exec_cmd(browser .. " --private-window"))
 hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("hyprlock"))
 hl.bind(mainMod .. " + SHIFT + B", hl.dsp.exec_cmd(browser))
 hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd(screenshot))
+hl.bind(mainMod .. " + Tab", hl.dsp.exec_cmd("qs ipc call overview toggle"))
 
 -- Window management
 hl.bind(mainMod .. " + SHIFT + Q", hl.dsp.window.close())

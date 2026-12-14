@@ -30,6 +30,7 @@ in {
             "bar" = ./bar;
             "modules" = ./modules;
             "notifications" = ./notifications;
+            "overview" = ./overview;
             "stats" = ./stats;
             "Theme.qml" = themeFile;
         };

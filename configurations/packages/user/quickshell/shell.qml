@@ -5,6 +5,7 @@ import "alerts"
 import "audio"
 import "bar"
 import "notifications"
+import "overview"
 import "stats"
 
 QtObject {
@@ -33,4 +34,5 @@ QtObject {
     readonly property var notificationPopups: NotificationPopups {}
     readonly property var notificationCenter: NotificationCenter {}
     readonly property var statsMenu: StatsMenu {}
+    readonly property var overview: Overview {}
 }

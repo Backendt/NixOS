@@ -19,7 +19,7 @@
             userControlled = true;
         };
         networkmanager.enable = true;
-        nameservers = [ "1.1.1.1" "9.9.9.9" ]; # Cloudflare DNS
+        nameservers = [ "9.9.9.9" "149.112.112.112" ]; # Quad9
     };
 
     # Make hosts file writable (Edits are not persistent)

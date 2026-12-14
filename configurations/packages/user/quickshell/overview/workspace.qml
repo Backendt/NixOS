@@ -46,6 +46,7 @@ Rectangle {
                 anchors.fill: parent
                 captureSource: tile.capturing ? parent.modelData.wayland : null
                 live: tile.capturing
+                layer.enabled: true
             }
         }
     }

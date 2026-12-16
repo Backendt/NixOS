@@ -22,7 +22,7 @@ in {
             DisplayBookmarksToolbar = "always";
             DNSOverHTTPS = {
                 Enabled = true;
-                ProviderURL = "https://mozilla.cloudflare-dns.com/dns-query";
+                ProviderURL = "https://dns.quad9.net/dns-query";
                 Fallback = true;
             };
 

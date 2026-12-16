@@ -29,6 +29,12 @@ in {
             "rust-analyzer-lsp@claude-plugins-official" = true;
         };
 
+        settings.attribution = {
+            commit = "";
+            pr = "";
+            sessionUrl = false;
+        };
+
         marketplaces = {
             ponytail = pkgs.fetchFromGitHub {
                 owner = "dietrichgebert";

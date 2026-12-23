@@ -1,4 +1,4 @@
-{ inputs, pkgs, ... }:
+{ config, inputs, lib, pkgs, ... }:
 
 {
     imports = [ inputs.stylix.nixosModules.stylix ];
@@ -14,9 +14,12 @@
             };
 
             sansSerif = {
-                package = pkgs.jetbrains-mono;
+                package = pkgs.gyre-fonts;
                 name = "TeX Gyre Heros";
             };
         };
     };
+
+    # Stylix only puts the emoji font under "emoji"; append it so fallback (Alacritty goes through sans-serif) hits colour emoji before monochrome glyphs.
+    fonts.fontconfig.defaultFonts = lib.genAttrs [ "monospace" "sansSerif" ] (_: lib.mkAfter [ config.stylix.fonts.emoji.name ]);
 }

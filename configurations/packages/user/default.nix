@@ -25,6 +25,7 @@
             ./direnv.nix
             ./claude-code/default.nix
             ./podman.nix
+            ./vesktop.nix
             {
                 home = {
                     stateVersion = "26.05";
@@ -33,7 +34,6 @@
                         onlyoffice-desktopeditors
                         vlc
                         feh
-                        unstable.vesktop
                         spotify
                         ungoogled-chromium
                         playerctl

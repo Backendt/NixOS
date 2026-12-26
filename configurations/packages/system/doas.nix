@@ -14,6 +14,6 @@
     # Sudo replacement
     security.sudo.enable = false;
     environment.systemPackages = [
-        (pkgs.writeScriptBin "sudo" ''exec doas "$@"'')
+        (pkgs.writeShellScriptBin "sudo" ''exec doas "$@"'')
     ];
 }

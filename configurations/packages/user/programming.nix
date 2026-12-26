@@ -3,7 +3,7 @@
 {
     home.packages = with pkgs; [
         (python313.withPackages (ps: [ ps.requests ]))
-        jetbrains.idea
+        intellij-idea
         jdk
         cargo
         rustc

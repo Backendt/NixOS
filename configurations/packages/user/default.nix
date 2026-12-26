@@ -50,6 +50,7 @@
                         nerd-fonts.jetbrains-mono
                     ];
                     pointerCursor = lib.mkForce {
+                        enable = true;
                         gtk.enable = true;
                         package = pkgs.phinger-cursors;
                         name = "phinger-cursors-light";

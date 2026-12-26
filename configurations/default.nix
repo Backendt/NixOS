@@ -60,7 +60,7 @@
     users.users.${settings.username} = {
         isNormalUser = true;
         description = settings.username;
-        extraGroups = [ "networkmanager" "wheel" "docker" "libvirtd" ];
+        extraGroups = [ "networkmanager" "wheel" "libvirtd" ];
     };
 
     nix.settings.experimental-features = [ "nix-command" "flakes" ];

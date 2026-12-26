@@ -52,7 +52,8 @@
             # Highlighting
             treesitter = {
                 enable = true;
-                settings.indent.enable = true;
+                highlight.enable = true;
+                indent.enable = true;
             };
 
             # Completion

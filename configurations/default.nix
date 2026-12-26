@@ -2,7 +2,6 @@
 
 {
     networking.hostName = "mbec-nixos";
-    boot.kernelParams = [ "iommu=soft" ];
     boot.kernel.sysctl."kernel.sysrq" = 64; # Trigger OOM Killer with Alt+Print+F
 
     boot.tmp.cleanOnBoot = true;
@@ -10,7 +9,6 @@
         systemd-boot.enable = true;
         efi.canTouchEfiVariables = true;
     };
-    nixpkgs.config.rocmSupport = true;
     hardware.graphics.enable = true;
 
     networking = {

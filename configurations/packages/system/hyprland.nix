@@ -7,8 +7,6 @@
         xwayland.enable = true;
     };
 
-    environment.systemPackages = [ pkgs.egl-wayland ];
-    
     # Enable greetd display manager
     services.greetd = {
         enable = true;

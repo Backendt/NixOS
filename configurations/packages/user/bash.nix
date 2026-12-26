@@ -22,7 +22,7 @@
             "exit"
         ];
 
-        bashrcExtra = ''
+        initExtra = ''
             bind '"\e[A":history-search-backward'
             bind '"\e[B":history-search-forward'
             green=$(tput setaf 2)

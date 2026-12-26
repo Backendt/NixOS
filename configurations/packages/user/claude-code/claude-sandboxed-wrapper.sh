@@ -10,8 +10,8 @@ export HOME
 
 PROJECT="$(pwd -P)"
 
-if [[ "$PROJECT" == "/" || "$PROJECT" == "$HOME" ]]; then
-    echo "Refusing to run Claude from / or HOME." >&2
+if [[ "$PROJECT" == "/" || "$HOME/" == "$PROJECT"/* ]]; then
+    echo "Refusing to run Claude from HOME or one of its parents." >&2
     exit 1
 fi
 

@@ -53,6 +53,8 @@
             ./hardware-configuration.nix
         ];
 
+    zramSwap.enable = true;
+
     # Power management
     services.upower.enable = true;
 

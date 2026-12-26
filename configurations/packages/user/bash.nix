@@ -6,10 +6,10 @@
         shellAliases = {
             la = "ls -lA";
 	        battery = "cat /sys/class/power_supply/BAT0/capacity";
-            nixclean = "doas nix-collect-garbage -d";
+            nixclean = "doas nix-collect-garbage --delete-older-than 14d";
             nixbuild = "doas nixos-rebuild switch --flake ${settings.flake-directory}";
             nixtest = "echo 'WARNING: This build is not persistent'; doas nixos-rebuild test --flake ${settings.flake-directory}";
-            update = "doas nix flake update --flake ${settings.flake-directory} && nix flake update --flake ${settings.flake-directory} && echo 'Done ! Please rebuild NixOS.'";
+            update = "nix flake update --flake ${settings.flake-directory} && echo 'Done ! Please rebuild NixOS.'";
             fwupdate = "doas fwupdmgr refresh; doas fwupdmgr get-updates; doas fwupdmgr update";
             venv = "[[ ! -d venv ]] && python -m venv venv; source venv/bin/activate";
             nsh = "nix-shell";

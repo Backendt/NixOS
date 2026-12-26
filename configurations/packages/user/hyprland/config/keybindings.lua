@@ -4,7 +4,6 @@ local terminal = "alacritty"
 local menu = "walker"
 local browser = "firefox"
 local screenshot = "grim -g \"$(slurp)\" - | wl-copy"
-local lockscreen = "hyprlock"
 
 -- Apps
 hl.bind(mainMod .. " + Return", hl.dsp.exec_cmd(terminal))

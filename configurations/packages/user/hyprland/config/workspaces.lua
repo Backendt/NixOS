@@ -16,15 +16,21 @@ local workspaces = {
 
 local superWorkspaceAmount = 10
 
-local CURRENT_SUPER_WORKSPACE = 1
+-- Super-workspace is derived from the active workspace, so every way of switching keeps it right
+local function current_super_workspace()
+    local workspace = hl.get_active_workspace()
+    -- Special workspaces have negative ids
+    if not workspace or workspace.id < 1 then return 1 end
+    return math.floor((workspace.id - 1) / #workspaces) + 1
+end
 
-local function get_workspace(index)
-    return (CURRENT_SUPER_WORKSPACE - 1) * #workspaces + index
+local function get_workspace(index, group)
+    return ((group or current_super_workspace()) - 1) * #workspaces + index
 end
 
 local function get_current_workspace_index()
     local workspace = hl.get_active_workspace()
-    if not workspace then return nil end
+    if not workspace then return 1 end
 
     return ((workspace.id - 1) % 10) + 1
 end
@@ -45,15 +51,13 @@ end
 
 for group = 1, superWorkspaceAmount do
     hl.bind(mainMod .. " + F" .. group, function()
-        CURRENT_SUPER_WORKSPACE = group
         hl.dispatch(hl.dsp.focus({
-            workspace = get_workspace(get_current_workspace_index())
+            workspace = get_workspace(get_current_workspace_index(), group)
         }))
     end)
     hl.bind(mainMod .. " + SHIFT + F" .. group, function()
-        CURRENT_SUPER_WORKSPACE = group
         hl.dispatch(hl.dsp.window.move({
-            workspace = get_workspace(get_current_workspace_index())
+            workspace = get_workspace(get_current_workspace_index(), group)
         }))
     end)
 end
@@ -74,7 +78,7 @@ for index, keybinds in ipairs(workspaces) do
     -- Monitor rule
     if bound_monitor then
         hl.workspace_rule({
-            workspace = get_workspace(index),
+            workspace = get_workspace(index, 1),
             monitor = bound_monitor
         })
     end

@@ -7,6 +7,9 @@
         xwayland.enable = true;
     };
 
+    # Without its own PAM service, hyprlock falls back to su's
+    security.pam.services.hyprlock = { };
+
     # Enable greetd display manager
     services.greetd = {
         enable = true;

@@ -2,8 +2,7 @@
 
 {
     home.packages = with pkgs; [
-        python313
-        python313Packages.requests
+        (python313.withPackages (ps: [ ps.requests ]))
         jetbrains.idea
         jdk
         cargo

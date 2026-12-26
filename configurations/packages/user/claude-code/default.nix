@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, lib, ... }:
 
 let
     ponytail_version = "v5.3.2";
@@ -44,11 +44,17 @@ in {
             };
         };
 
+        mcpServers = {
+            nixos = {
+                type = "stdio";
+                command = lib.getExe pkgs.mcp-nixos;
+            };
+        };
+
         skills.git-workflow = ./git-workflow.skill;
     };
 
     home.packages = [
-        wrapper_bin
         (pkgs.writeShellScriptBin "claude-unsafe" ''
           exec ${claude_bin} "$@"
         '')

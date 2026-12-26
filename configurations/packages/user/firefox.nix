@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ config, pkgs, ... }:
 
 let
     profileName = "main";
@@ -213,7 +213,7 @@ in {
             };
         };
     in {
-        ".mozilla/firefox/${profileName}/extension-preferences.json".text = (builtins.toJSON newPrefs);
+        "${config.programs.firefox.configPath}/${profileName}/extension-preferences.json".text = (builtins.toJSON newPrefs);
     };
 
     stylix.targets.firefox.profileNames = [ profileName ];

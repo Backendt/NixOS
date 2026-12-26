@@ -1,3 +1,5 @@
+//@ pragma UseQApplication
+// ^ Needed by the native tray menus
 import QtQuick
 import Quickshell
 

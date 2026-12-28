@@ -14,6 +14,6 @@ base09: "f5a045" # Amber, urgent, constants
 base0A: "eed673" # Yellow, warnings, classes
 base0B: "88ca86" # Green, strings, diff inserted
 base0C: "7fdde5" # Cyan, support, regex
-base0D: "ff5b29" # ACCENT, glowing mushroom red-orange, focused borders, functions, headings
+base0D: "a61d0a" # ACCENT, glowing mushroom red-orange, focused borders, functions, headings
 base0E: "ac8dd7" # Purple, keywords, diff changed
 base0F: "ad7968" # Brown, deprecated, embedded tags (lit foliage)

@@ -1,5 +1,6 @@
 local mainMod = "SUPER"
 
+local fileManager = os.getenv("FILE_MANAGER")
 local terminal = "alacritty"
 local menu = "walker"
 local browser = "firefox"
@@ -8,7 +9,8 @@ local screenshot = "grim -g \"$(slurp)\" - | wl-copy"
 -- Apps
 hl.bind(mainMod .. " + Return", hl.dsp.exec_cmd(terminal))
 hl.bind(mainMod .. " + Space", hl.dsp.exec_cmd(menu))
-hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(menu .. " -m symbols"))
+hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
+hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(menu .. " -m symbols"))
 hl.bind(mainMod .. " + C", hl.dsp.exec_cmd(menu .. " -m clipboard"))
 hl.bind(mainMod .. " + B", hl.dsp.exec_cmd(browser .. " --private-window"))
 hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("hyprlock"))

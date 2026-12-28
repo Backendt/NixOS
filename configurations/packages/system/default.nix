@@ -17,6 +17,7 @@
         ./fingerprint.nix
         ./nfc.nix
         ./gaming.nix
+        ./thunar.nix
     ];
 
     environment.systemPackages = with pkgs; [

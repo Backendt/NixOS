@@ -1,0 +1,19 @@
+# Keep colon+space out of the comments, base16.nix's YAML parser breaks on it
+scheme: "Fungal Forest"
+author: "Based on Edouard Boutin's Forbidden Sight"
+base00: "0a1615" # Default background (deep forest teal)
+base01: "112220" # Alternate background, status bars (light shafts)
+base02: "1a302e" # Selection background
+base03: "6c8683" # Comments, unfocused borders
+base04: "97adaa" # Alternate text
+base05: "cbdcd9" # Default text
+base06: "dfebe9" # Light foreground
+base07: "eef5f4" # Lightest foreground
+base08: "ef7299" # Pink-red, errors, variables, diff deleted
+base09: "f5a045" # Amber, urgent, constants
+base0A: "eed673" # Yellow, warnings, classes
+base0B: "88ca86" # Green, strings, diff inserted
+base0C: "7fdde5" # Cyan, support, regex
+base0D: "ff5b29" # ACCENT, glowing mushroom red-orange, focused borders, functions, headings
+base0E: "ac8dd7" # Purple, keywords, diff changed
+base0F: "ad7968" # Brown, deprecated, embedded tags (lit foliage)

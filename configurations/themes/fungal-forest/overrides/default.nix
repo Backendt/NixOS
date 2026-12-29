@@ -1,5 +1,8 @@
 { ... }:
 
 {
-    imports = [ ./nixvim.nix ];
+    imports = [
+        ./nixvim.nix
+        ./hyprlock.nix
+    ];
 }

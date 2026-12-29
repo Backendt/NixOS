@@ -29,7 +29,7 @@ userns_cmd=()
 namespaces=(--unshare-user --disable-userns)
 container_binds=()
 claude_cmd=("$CLAUDE_BINARY")
-if [[ -t 0 ]] && find "$MOUNT" -maxdepth 3 \( -name Dockerfile -o -name Containerfile -o -name 'compose.y*ml' -o -name 'docker-compose.y*ml' \) -print -quit | grep -q .; then
+if [[ -t 0 && -n "$(find "$MOUNT" -maxdepth 3 \( -name Dockerfile -o -name Containerfile -o -name 'compose.y*ml' -o -name 'docker-compose.y*ml' \) -print -quit 2>/dev/null)" ]]; then
     read -rp "Container files found. Give Claude access to podman? [y/N] " answer || answer=""
     if [[ "$answer" =~ ^[Yy] ]]; then
         # Claude runs as root of a private user namespace (still $USER on disk) so podman gets the full subuid range

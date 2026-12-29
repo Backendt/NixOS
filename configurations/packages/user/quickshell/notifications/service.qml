@@ -34,11 +34,12 @@ QtObject {
         popups = popups.filter(n => n !== notif);
     }
 
+    // expireTimeout is in milliseconds, despite Quickshell's documentation
     // -1 means "server default", 0 means "never"
     function timeoutFor(notif) {
         if (notif.urgency === NotificationUrgency.Critical || notif.expireTimeout === 0)
             return 0;
-        return notif.expireTimeout > 0 ? notif.expireTimeout * 1000 : defaultTimeout;
+        return notif.expireTimeout > 0 ? notif.expireTimeout : defaultTimeout;
     }
 
     // Clicking from another monitor moves the center there instead of closing it

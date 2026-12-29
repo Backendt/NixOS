@@ -56,6 +56,8 @@ in {
 
     home.packages = [
         (pkgs.writeShellScriptBin "claude-unsafe" ''
+          # Never share a config with the sandbox, it could plant hooks that would run here
+          export CLAUDE_CONFIG_DIR="$HOME/.claude-unsafe"
           exec ${claude_bin} "$@"
         '')
         pkgs.typescript-language-server

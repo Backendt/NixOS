@@ -69,6 +69,16 @@ for dir in "${CLAUDE_DIRS[@]}"; do
     claude_binds+=(--bind "$dir" "$dir")
 done
 
+# Git runs commands from these, so a sandboxed session could plant some that run outside
+git_binds=()
+if [[ -f "$MOUNT/.git/config" ]]; then
+    mkdir -p "$MOUNT/.git/hooks"
+    git_binds=(--bind "$MOUNT/.git" "$MOUNT/.git") # A mount point can't be moved aside and replaced
+    for path in "$MOUNT/.git/hooks" "$MOUNT/.git/config"; do
+        git_binds+=(--ro-bind "$path" "$path")
+    done
+fi
+
 etc_binds=()
 for file in passwd group hosts resolv.conf nsswitch.conf localtime ssl nix; do
     etc_binds+=(--ro-bind-try "/etc/$file" "/etc/$file")
@@ -94,5 +104,6 @@ exec "${userns_cmd[@]}" bwrap \
     --bind-try "$HOME/.claude.json" "$HOME/.claude.json" \
     "${container_binds[@]}" \
     --bind "$MOUNT" "$MOUNT" \
+    "${git_binds[@]}" \
     --chdir "$PROJECT" \
     -- "${claude_cmd[@]}" "$@"

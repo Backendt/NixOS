@@ -7,6 +7,7 @@
     boot.tmp.cleanOnBoot = true;
     boot.loader = {
         systemd-boot.enable = true;
+        systemd-boot.configurationLimit = 10;
         efi.canTouchEfiVariables = true;
         timeout = 1;
     };
@@ -67,6 +68,10 @@
     };
 
     nix.settings.experimental-features = [ "nix-command" "flakes" ];
+    nix.gc = {
+        automatic = true;
+        options = "--delete-older-than 14d";
+    };
     # WARNING Don't change when updating, only change inputs
     system.stateVersion = "24.11"; # Did you read the comment?
 }

@@ -39,5 +39,8 @@
 
     services.fwupd.enable = true;
 
-    programs.wireshark.enable = true;
+    programs.wireshark = {
+        enable = true;
+        package = pkgs.wireshark; # Defaults to the CLI only
+    };
 }

@@ -31,6 +31,7 @@ in {
             "notifications" = ./notifications;
             "overview" = ./overview;
             "stats" = ./stats;
+            "weather" = ./weather;
             "Theme.qml" = themeFile;
         };
     };

@@ -6,3 +6,4 @@ Audio 1.0 audio.qml
 Battery 1.0 battery.qml
 Clock 1.0 clock.qml
 Notifications 1.0 notifications.qml
+Weather 1.0 weather.qml

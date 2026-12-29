@@ -9,6 +9,7 @@ import "bar"
 import "notifications"
 import "overview"
 import "stats"
+import "weather"
 
 QtObject {
     id: root
@@ -21,6 +22,7 @@ QtObject {
     readonly property var audio: AudioService {}
     readonly property var notifications: NotificationService {}
     readonly property var stats: StatsService {}
+    readonly property var weather: WeatherService {}
     readonly property var alerts: AlertService {}
 
     // External monitors when any are plugged in, the laptop screen otherwise

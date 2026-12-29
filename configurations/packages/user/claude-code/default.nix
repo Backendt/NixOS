@@ -7,6 +7,7 @@ let
     claude_bin = "${pkgs.unstable.claude-code}/bin/claude";
     wrapper_bin = pkgs.writeShellApplication {
         name = "claude";
+        derivationArgs.version = pkgs.unstable.claude-code.version; # Home Manager picks its plugin mode from it
         runtimeInputs = [ pkgs.bubblewrap pkgs.git pkgs.util-linux pkgs.passt pkgs.docker-compose ];
         text = (
             builtins.replaceStrings
